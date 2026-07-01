@@ -1,5 +1,7 @@
-import { column } from '@adonisjs/lucid/orm';
+import { column, hasMany } from '@adonisjs/lucid/orm';
 import BaseEnhancedModel from './base_enhanced_model.ts';
+import Subscription from './subscription.ts';
+import type { HasMany } from '@adonisjs/lucid/types/relations';
 
 export default class Plan extends BaseEnhancedModel {
   public static readonly table = 'tbl_plans';
@@ -21,4 +23,7 @@ export default class Plan extends BaseEnhancedModel {
 
   @column()
   declare features: Record<string, unknown>;
+
+  @hasMany(() => Subscription)
+  declare subscriptions: HasMany<typeof Subscription>;
 }

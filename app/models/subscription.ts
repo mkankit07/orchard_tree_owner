@@ -1,5 +1,9 @@
-import { column } from '@adonisjs/lucid/orm';
+import { belongsTo, column, computed } from '@adonisjs/lucid/orm';
 import BaseEnhancedModel from './base_enhanced_model.ts';
+import { DateTime } from 'luxon';
+import User from './user.ts';
+import type { BelongsTo } from '@adonisjs/lucid/types/relations';
+import Plan from './plan.ts';
 
 export enum SubscriptionEnum {
   ACTIVE = 'active',
@@ -16,15 +20,31 @@ export default class Subscription extends BaseEnhancedModel {
   @column()
   declare planId: string;
 
-  @column()
-  declare startDate: Date;
+  @column.date()
+  declare startDate: DateTime;
 
-  @column()
-  declare endDate: Date;
+  @column.date()
+  declare endDate: DateTime;
 
   @column()
   declare status: SubscriptionEnum;
 
   @column()
   declare isActive: boolean;
+
+  @belongsTo(() => User)
+  declare user: BelongsTo<typeof User>;
+
+  @belongsTo(() => Plan)
+  declare plan: BelongsTo<typeof Plan>;
+
+  @computed()
+  public get isExpired(): boolean {
+    return this.endDate < DateTime.now();
+  }
+
+  @computed()
+  public get daysRemaining(): number {
+    return Math.max(0, Math.floor(this.endDate.diff(DateTime.now(), 'days').days));
+  }
 }
