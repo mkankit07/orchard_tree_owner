@@ -1,39 +1,39 @@
-import { column, computed, hasMany } from '@adonisjs/lucid/orm'
-import BaseEnhancedModel from './base_enhanced_model.ts'
-import type { HasMany } from '@adonisjs/lucid/types/relations'
+import { column, computed, hasMany } from '@adonisjs/lucid/orm';
+import BaseEnhancedModel from './base_enhanced_model.ts';
+import type { HasMany } from '@adonisjs/lucid/types/relations';
 
-import Tree from './tree.ts'
+import Tree from './tree.ts';
 
 export default class Garden extends BaseEnhancedModel {
-  public static readonly table = 'tbl_gardens'
+  public static readonly table = 'tbl_gardens';
 
   @column()
-  declare name: string
+  declare name: string;
 
   @column()
-  declare size: number
+  declare size: number;
 
   @column()
-  declare state: string
+  declare state: string;
 
   @column()
-  declare city: string
+  declare city: string;
 
   @column()
-  declare country: string
+  declare country: string;
 
   @column()
-  declare isActive: boolean
+  declare isActive: boolean;
 
   @column()
-  declare isAvailable: boolean
+  declare isAvailable: boolean;
 
   @hasMany(() => Tree)
-  declare trees: HasMany<typeof Tree>
+  declare trees: HasMany<typeof Tree>;
 
   // Derived, read-only, included automatically in JSON output
   @computed()
   public get location(): string {
-    return [this.city, this.state, this.country].filter(Boolean).join(', ')
+    return [this.city, this.state, this.country].filter(Boolean).join(', ');
   }
 }

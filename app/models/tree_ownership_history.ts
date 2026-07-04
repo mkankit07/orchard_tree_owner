@@ -1,15 +1,14 @@
-import { column, computed, belongsTo } from '@adonisjs/lucid/orm'
-import BaseEnhancedModel from './base_enhanced_model.ts'
-import type { BelongsTo } from '@adonisjs/lucid/types/relations'
+import { column, computed, belongsTo } from '@adonisjs/lucid/orm';
+import BaseEnhancedModel from './base_enhanced_model.ts';
+import type { BelongsTo } from '@adonisjs/lucid/types/relations';
 import { DateTime } from 'luxon';
 import Tree from './tree.ts';
 import User from './user.ts';
 
 export enum TreeOwnershipStatusEnum {
-  ACTIVE = 'active',       // this is the current owner
+  ACTIVE = 'active', // this is the current owner
   TRANSFERRED = 'transferred', // ownership has moved on to someone else
 }
-
 
 export default class TreeOwnershipHistory extends BaseEnhancedModel {
   public static readonly table = 'tbl_tree_ownership_history';

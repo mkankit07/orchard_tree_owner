@@ -1,4 +1,4 @@
-import { column, belongsTo, hasMany, } from '@adonisjs/lucid/orm';
+import { column, belongsTo, hasMany } from '@adonisjs/lucid/orm';
 import type { BelongsTo, HasMany } from '@adonisjs/lucid/types/relations';
 import BaseEnhancedModel from './base_enhanced_model.ts';
 import TreeOwnershipHistory, { TreeOwnershipStatusEnum } from './tree_ownership_history.ts';
@@ -43,20 +43,16 @@ export default class Tree extends BaseEnhancedModel {
   @belongsTo(() => Garden)
   declare garden: BelongsTo<typeof Garden>;
 
-
   @hasMany(() => TreeOwnershipHistory, {
     foreignKey: 'treeId',
   })
   declare ownershipHistory: HasMany<typeof TreeOwnershipHistory>;
 
-  public async firstOwner() {
-    return TreeOwnershipHistory.query()
-      .where('treeId', this.id)
-      .orderBy('ownershipOrder', 'asc')
-      .first();
+  public async firstOwner(): Promise<TreeOwnershipHistory | null> {
+    return TreeOwnershipHistory.query().where('treeId', this.id).orderBy('ownershipOrder', 'asc').first();
   }
 
-  public async currentOwner() {
+  public async currentOwner(): Promise<TreeOwnershipHistory | null> {
     return TreeOwnershipHistory.query()
       .where('treeId', this.id)
       .andWhere('status', TreeOwnershipStatusEnum.ACTIVE)
@@ -64,10 +60,7 @@ export default class Tree extends BaseEnhancedModel {
       .first();
   }
 
-  public async ownershipChain() {
-    return TreeOwnershipHistory.query()
-      .where('treeId', this.id)
-      .orderBy('ownershipOrder', 'asc')
-      .preload('owner');
+  public async ownershipChain(): Promise<TreeOwnershipHistory[]> {
+    return TreeOwnershipHistory.query().where('treeId', this.id).orderBy('ownershipOrder', 'asc').preload('owner');
   }
 }

@@ -1,20 +1,13 @@
+// app/middleware/auth_middleware.ts
 import type { HttpContext } from '@adonisjs/core/http';
-import AuthorizationException from '#exceptions/authorization_exception';
-import env from '#start/env';
-/**
- * Auth middleware is used authenticate HTTP requests and deny
- * access to unauthenticated users.
- */
+import type { NextFn } from '@adonisjs/core/types/http';
+import type { Authenticators } from '@adonisjs/auth/types';
 
 export default class AuthMiddleware {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  async handle({ request }: HttpContext, next: () => Promise<void>): Promise<any> {
-    const apiKey = request.header('x-api-key');
+  redirectTo = '/login';
 
-    if (!apiKey || apiKey !== env.get('API_KEY')) {
-      throw new AuthorizationException('Unauthorized access', 'E_UNAUTHORIZED_ACCESS');
-    }
-
-    await next();
+  async handle(ctx: HttpContext, next: NextFn, options: { guards?: (keyof Authenticators)[] } = {}): Promise<void> {
+    await ctx.auth.authenticateUsing(options.guards, { loginRoute: this.redirectTo });
+    return next();
   }
 }

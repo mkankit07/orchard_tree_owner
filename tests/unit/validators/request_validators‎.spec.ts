@@ -1,4 +1,4 @@
-import { TestRequestValidator } from '#validators/requests/test_request_validator';
+import { TestRequestValidator } from '#validators/requests/user_request_validator';
 import { test } from '@japa/runner';
 // ---------------------------------------------------------------------------
 // Helpers

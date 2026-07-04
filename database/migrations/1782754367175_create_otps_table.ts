@@ -6,9 +6,10 @@ export default class CreateOtpsTable extends BaseSchema {
     this.schema.createTable(Otp.table, (table) => {
       table.string(Otp.columnName('id'), 20).primary();
       table.string(Otp.columnName('code'), 10).notNullable();
+      table.string(Otp.columnName('hashCode')).index();
       table.string(Otp.columnName('userId'), 20).notNullable().index();
       table.timestamp(Otp.columnName('expiresAt'), { useTz: true }).index().notNullable();
-      table.json(Otp.columnName('deviceDetails')).notNullable();
+      table.json(Otp.columnName('deviceDetails'));
       table.timestamp(Otp.columnName('createdAt'), { useTz: true }).index().notNullable();
       table.timestamp(Otp.columnName('updatedAt'), { useTz: true }).index().notNullable();
     });

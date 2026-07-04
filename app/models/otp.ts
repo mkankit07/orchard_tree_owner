@@ -14,5 +14,8 @@ export default class Otp extends BaseEnhancedModel {
   declare expiresAt: Date;
 
   @column()
+  declare hashCode: string;
+
+  @column()
   declare deviceDetails: Record<string, unknown>;
 }

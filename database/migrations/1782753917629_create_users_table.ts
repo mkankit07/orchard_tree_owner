@@ -5,8 +5,8 @@ export default class CreateUsersTable extends BaseSchema {
   async up(): Promise<void> {
     this.schema.createTable(User.table, (table) => {
       table.string(User.columnName('id'), 20).primary();
-      table.string(User.columnName('fullName'), 255).notNullable();
-      table.string(User.columnName('email'), 255).notNullable().index();
+      table.string(User.columnName('fullName'), 255);
+      table.string(User.columnName('email'), 255).index();
       table.string(User.columnName('phone'), 20).notNullable().index();
       table.string(User.columnName('status'), 20);
       table.boolean(User.columnName('isActive')).defaultTo(true);
