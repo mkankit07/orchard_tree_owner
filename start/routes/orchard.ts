@@ -1,0 +1,13 @@
+import '#router/auth';
+import '#router/roles';
+import '#router/gardens';
+import '#router/trees';
+import '#router/plans';
+import '#router/subscriptions';
+import '#router/payments';
+import '#router/ownership';
+import '#router/certificates';
+import '#router/welcome_kits';
+import '#router/harvests';
+import '#router/user_harvests';
+import '#router/dashboard';

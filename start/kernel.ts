@@ -46,5 +46,6 @@ router.use([
  */
 export const middleware = router.named({
   auth: () => import('#middleware/auth_middleware'),
+  access: () => import('#middleware/access_list_middleware'),
   caseConverter: () => import('#middleware/request_response_case_convertor_middleware'),
 });
