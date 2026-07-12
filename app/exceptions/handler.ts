@@ -19,6 +19,15 @@ export default class HttpExceptionHandler extends ExceptionHandler {
   async handle(error: any, ctx: HttpContext): Promise<any> {
     let errorResponse: Readonly<ApiResponse>;
     switch (error?.code) {
+      case 'E_BAD_REQUEST':
+        errorResponse = new ResponseBuilder({
+          message: error.message,
+          status: 400,
+          code: error.code,
+          metaData: error.meta,
+        }).build();
+        return ctx.response.status(400).send(errorResponse);
+
       case 'E_UNAUTHORIZED_ACCESS':
         errorResponse = new ResponseBuilder({
           message: error.message,
@@ -62,6 +71,7 @@ export default class HttpExceptionHandler extends ExceptionHandler {
           metaData: error.meta,
         }).build();
         return ctx.response.status(404).send(errorResponse);
+
       case 'E_REQUEST_ENTITY_TOO_LARGE':
         errorResponse = new ResponseBuilder({
           message: 'Uploaded file is too large, maximum file size is 25MB.',

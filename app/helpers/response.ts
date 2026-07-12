@@ -6,7 +6,7 @@ export interface ApiResponse<T = unknown> {
   metaData: Record<string, unknown>;
 }
 
-type PartialResponse<T> = Partial<ApiResponse<T>>;
+export type PartialResponse<T> = Partial<ApiResponse<T>>;
 
 export class ResponseBuilder<T = unknown> {
   private readonly response: ApiResponse<T>;

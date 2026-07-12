@@ -5,6 +5,9 @@ import TreeOwnershipHistory, { TreeOwnershipStatusEnum } from './tree_ownership_
 import Garden from './garden.ts';
 
 export enum TreeStatusEnum {
+  ACTIVE = 'active',
+  AVAILABLE = 'available',
+  OWNED = 'owned',
   ALIVE = 'alive',
   DECEASED = 'deceased',
   REMOVED = 'removed',
